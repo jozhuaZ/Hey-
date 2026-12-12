@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Hey!</string>
+    <string name="grant_overlay_permission">Grant overlay permission</string>
+    <string name="show_bubble">Show bubble</string>
+    <string name="overlay_permission_required">Allow Hey! to display over other apps to show the floating bubble.</string>
+    <string name="overlay_permission_granted">Overlay access is enabled. You can show the floating bubble.</string>
+    <string name="bubble_initial">H</string>
+    <string name="bubble_content_description">Hey! floating bubble</string>
+    <string name="overlay_notification_channel">Floating bubble</string>
+    <string name="overlay_notification_channel_description">Keeps the floating reminder bubble active.</string>
+    <string name="overlay_notification_text">The floating bubble is active.</string>
+    <string name="stop_bubble">Stop bubble</string>
+    <string name="overlay_unavailable">Could not display the bubble. Check overlay access and try again.</string>
+    <string name="foreground_service_special_use_subtype">Displays the user-started reminder bubble over other apps.</string>
+</resources>
