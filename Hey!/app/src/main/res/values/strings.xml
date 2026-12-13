@@ -11,5 +11,11 @@
     <string name="overlay_notification_text">The floating bubble is active.</string>
     <string name="stop_bubble">Stop bubble</string>
     <string name="overlay_unavailable">Could not display the bubble. Check overlay access and try again.</string>
+    <string name="delete_bubble">Delete</string>
+    <string name="delete_target_unavailable">Delete target unavailable. Release the bubble to keep it.</string>
+    <string name="next_reminder">Next reminder</string>
+    <string name="sample_reminder_title">Take a short break</string>
+    <string name="sample_reminder_time">Today at 3:00 PM</string>
+    <string name="expanded_card_unavailable">Could not display the reminder card.</string>
     <string name="foreground_service_special_use_subtype">Displays the user-started reminder bubble over other apps.</string>
 </resources>

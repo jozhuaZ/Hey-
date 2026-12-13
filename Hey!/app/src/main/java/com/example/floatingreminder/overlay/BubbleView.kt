@@ -12,9 +12,10 @@ import kotlin.math.abs
 
 class BubbleView(
     context: Context,
-    private val onDragStart: () -> Unit,
+    private val onDragStart: (Float, Float) -> Unit,
     private val onDrag: (Float, Float) -> Unit,
-    private val onDragEnd: () -> Unit
+    private val onDragEnd: (Boolean) -> Unit,
+    private val onClick: () -> Unit
 ) : TextView(context) {
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
     private var downX = 0f
@@ -40,7 +41,6 @@ class BubbleView(
                     downX = event.rawX
                     downY = event.rawY
                     dragging = false
-                    onDragStart()
                     true
                 }
 
@@ -49,6 +49,7 @@ class BubbleView(
                     val deltaY = event.rawY - downY
                     if (!dragging && (abs(deltaX) > touchSlop || abs(deltaY) > touchSlop)) {
                         dragging = true
+                        onDragStart(deltaX, deltaY)
                     }
                     if (dragging) {
                         onDrag(deltaX, deltaY)
@@ -58,7 +59,8 @@ class BubbleView(
 
                 MotionEvent.ACTION_UP -> {
                     if (dragging) {
-                        onDragEnd()
+                        onDrag(event.rawX - downX, event.rawY - downY)
+                        onDragEnd(false)
                     } else {
                         performClick()
                     }
@@ -67,7 +69,7 @@ class BubbleView(
 
                 MotionEvent.ACTION_CANCEL -> {
                     if (dragging) {
-                        onDragEnd()
+                        onDragEnd(true)
                     }
                     true
                 }
@@ -79,6 +81,7 @@ class BubbleView(
 
     override fun performClick(): Boolean {
         super.performClick()
+        onClick()
         return true
     }
 }
